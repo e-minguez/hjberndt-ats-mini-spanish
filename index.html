@@ -5,22 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del firmware Mini-Radio · RTTY · CW · SSTV · WeFax para ATS-Mini (ESP32-S3 / SI4735)</title>
 <meta name="description" content="Guía de usuario del firmware personalizado para el receptor de bolsillo ATS-Mini (ESP32-S3 + SI4735/SI4732): pasos claros para escuchar FM/AM/SSB y decodificar RTTY, CW/Morse, SSTV y WeFax.">
-<meta name="keywords" content="RTTY, Morse, CW, decodificador, doble núcleo, SI4735, SI4732, ESP32-S3, ATS-Mini, SSTV, WeFax, DWD, FT8, onda corta, EiBi, firmware, guía">
+<meta name="keywords" content="RTTY, Morse, CW, decodificador, doble núcleo, SI4735, SI4732, ESP32-S3, ATS-Mini, SSTV, WeFax, tinySA, BLE, DWD, FT8, onda corta, EiBi, firmware, guía">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="img/pocket_mini.png">
+<script>
+  // Aplica el tema guardado antes de pintar la página
+  try { var t = localStorage.getItem('tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
   <div class="site-header__inner">
-    <img class="site-header__logo" src="img/pocket_mini.png" alt="Logotipo del Mini-Radio de bolsillo">
-    <div class="site-header__text">
-      <p class="site-header__eyebrow">Guía de usuario · receptor SSB de bolsillo</p>
-      <h1>Firmware Mini-Radio <small>V4</small></h1>
-      <p>Guía paso a paso del firmware personalizado para el ATS-Mini (ESP32-S3 + SI4735/SI4732):
-        escucha de <strong>FM · AM · SSB</strong> y decodificación de <strong>RTTY · CW · SSTV · WeFax</strong>
-        directamente desde la antena telescópica.</p>
-      <a class="site-header__cta" href="#instalar">↓ Instalar el firmware</a>
+    <button class="theme-toggle" type="button" hidden>Tema oscuro</button>
+    <h1>Guía del firmware Mini-Radio para ATS-Mini</h1>
+    <p>Cómo instalar y usar el firmware V4 de H.-J. Berndt en este receptor de bolsillo: escuchar
+      <strong>FM, AM y SSB</strong> y decodificar <strong>RTTY, Morse, SSTV y WeFax</strong> con la antena telescópica.</p>
+    <div class="site-header__actions">
+      <a class="site-header__cta" href="#instalar">Instalar el firmware</a>
+      <span class="site-header__status">Revisada el 21 de diciembre de 2026 · <a href="#historial" style="color:inherit">ver cambios</a></span>
     </div>
+    <ol class="dial" aria-label="Qué puedes recibir">
+      <li><a href="#rtty"><b>146,22 kHz</b><span>Partes del tiempo por RTTY</span></a></li>
+      <li><a href="#wefax"><b>3853,2 kHz</b><span>Mapas WeFax</span></a></li>
+      <li><a href="#escuchar-am"><b>6160 kHz</b><span>Onda corta en AM</span></a></li>
+      <li><a href="#ibp"><b>14100 kHz</b><span>Balizas IBP</span></a></li>
+      <li><a href="#sstv"><b>14230 kHz</b><span>Imágenes SSTV</span></a></li>
+      <li><a href="#escuchar-fm"><b>87–108 MHz</b><span>FM con RDS</span></a></li>
+    </ol>
   </div>
 </header>
 
@@ -30,40 +44,55 @@
   <nav class="toc" id="toc" data-open="true" aria-label="Índice de contenidos">
     <button class="toc-toggle" type="button" aria-expanded="true" aria-controls="toc-list">Contenidos</button>
     <div class="toc__list" id="toc-list">
-      <h2>Contenidos</h2>
-      <ol>
+      <h2>Empezar</h2>
+      <ul>
         <li><a href="#intro">Antes de empezar</a></li>
         <li><a href="#instalar">Instalar el firmware</a></li>
         <li><a href="#primeros-pasos">Primeros pasos</a></li>
-        <li><a href="#escuchar-fm">Escuchar FM</a></li>
-        <li><a href="#escuchar-am">Escuchar AM / onda corta</a></li>
-        <li><a href="#escuchar-ssb">Escuchar SSB</a></li>
-        <li><a href="#sintonizar">Sintonizar (Fast Tune, NumPad…)</a></li>
-        <li><a href="#rtty">Decodificar RTTY y CW</a></li>
-        <li><a href="#sstv">Recibir imágenes SSTV</a></li>
-        <li><a href="#wefax">Recibir mapas WeFax</a></li>
-        <li><a href="#ibp">Identificar balizas IBP</a></li>
+      </ul>
+      <h2>Escuchar</h2>
+      <ul>
+        <li><a href="#escuchar-fm">FM</a></li>
+        <li><a href="#escuchar-am">AM y onda corta</a></li>
+        <li><a href="#escuchar-ssb">SSB</a></li>
+        <li><a href="#sintonizar">Formas de sintonizar</a></li>
+      </ul>
+      <h2>Decodificar</h2>
+      <ul>
+        <li><a href="#rtty">RTTY y Morse</a></li>
+        <li><a href="#sstv">Imágenes SSTV</a></li>
+        <li><a href="#wefax">Mapas WeFax</a></li>
+        <li><a href="#ibp">Balizas IBP</a></li>
+      </ul>
+      <h2>Explorar y conectar</h2>
+      <ul>
         <li><a href="#observar">Observar la banda</a></li>
-        <li><a href="#archivos">Gestionar archivos y datos</a></li>
-        <li><a href="#pantalla">Personalizar la pantalla</a></li>
-        <li><a href="#menu">Referencia: el menú</a></li>
-        <li><a href="#backlight">Referencia: códigos Backlight</a></li>
+        <li><a href="#tinysa">Conectar un tinySA</a></li>
+        <li><a href="#archivos">Archivos y datos</a></li>
+        <li><a href="#remoto">Control remoto USB y BLE</a></li>
+        <li><a href="#pantalla">Pantalla</a></li>
+      </ul>
+      <h2>Referencia</h2>
+      <ul>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#backlight">Códigos Backlight</a></li>
+        <li><a href="#softmute">Valores SoftMute</a></li>
         <li><a href="#problemas">Solución de problemas</a></li>
         <li><a href="#historial">Historial de cambios</a></li>
-      </ol>
+      </ul>
     </div>
   </nav>
 
   <!-- ================= CONTENIDO ================= -->
-  <main class="content">
+  <main class="content" id="contenido">
 
     <!-- ---------- INTRO ---------- -->
     <section id="intro">
       <h2 class="section-title">Antes de empezar</h2>
-      <p class="section-sub">Qué necesitas y qué puede hacer el radio. Esta guía cubre el firmware personalizado; para un equipo ajeno, revisa también <a href="#problemas">Solución de problemas</a>.</p>
+      <p class="section-sub">Qué puede hacer el radio y qué necesitas para cada cosa.</p>
 
       <figure class="figure-float-right">
-        <a href="img/miniV3L.png"><img src="img/miniV3L.png" alt="Mini-Radio ATS-Mini mostrando radiotexto"></a>
+        <a href="img/miniV3L.png"><img src="img/miniV3L.png" width="450" height="498" alt="Mini-Radio ATS-Mini mostrando radiotexto"></a>
         <figcaption>El Mini-Radio con la pantalla de información ampliada.</figcaption>
       </figure>
 
@@ -78,12 +107,18 @@
 
       <h3>Requisitos de hardware por tarea</h3>
       <p>La escucha de FM/AM/SSB funciona <strong>sin modificar nada</strong>. Para decodificar hace falta hardware adicional según la tarea:</p>
-      <div class="req">Para <strong>RTTY y CW</strong>: un puente de cable del pin 8 del CI amplificador a <strong>IO11</strong> del ESP32-S3. <a href="#hardware-io11">Ver montaje</a>.</div>
-      <div class="req req--mic">Para <strong>SSTV y WeFax</strong>: un micrófono I2S <strong>INMP441</strong> (≈1,50 €) cableado a GPIO12/13/14. <a href="#hardware-i2s">Ver montaje</a>.</div>
+      <div class="req"><strong>RTTY y CW:</strong> un puente de cable del pin 8 del CI amplificador a <strong>IO11</strong> del ESP32-S3. <a href="#hardware-io11">Ver montaje</a>.</div>
+      <div class="req req--mic"><strong>SSTV, WeFax y espectro de audio:</strong> un micrófono I2S <strong>INMP441</strong> (≈1,50 €) cableado a GPIO12/13/14. <a href="#hardware-i2s">Ver montaje</a>.</div>
+      <div class="req"><strong>Analizador tinySA (opcional):</strong> dos hilos serie y masa. <a href="#tinysa">Ver conexión</a>.</div>
+
+      <div class="note">
+        <span class="label">Estado del proyecto</span>
+        El autor puso en pausa el desarrollo en diciembre de 2026. La última versión publicada es la de noviembre de 2026, con conexión a tinySA. Berndt recomienda además la <a href="https://valentinvieriu.github.io/wellenplan/receivers/ats-mini-berndt/">guía en inglés de Wellenplan</a>.
+      </div>
 
       <div class="warn">
         <span class="label">Aviso</span>
-        Este firmware sigue en desarrollo e intenta mostrar el máximo de información a la vez. Su uso es <strong>bajo tu propio riesgo</strong>. No es un firmware oficial; a los radioaficionados se les recomienda el firmware <em>ats-mini</em>. Versiones de referencia de esta guía: <strong>V1 y V3</strong> (la V4 no se ha probado aquí).
+        Es un firmware personal, no oficial, y se usa <strong>bajo tu propio riesgo</strong>. El autor lo prueba en hardware <strong>V1 y V3</strong>; no ha podido probarlo en un ATS-Mini V4 (la «V4» del firmware es solo su número de versión). A los radioaficionados les recomienda el firmware <a href="https://atsmini.github.io/">ats-mini</a>.
       </div>
     </section>
 
@@ -94,7 +129,7 @@
 
       <div class="note">
         <span class="label">Antes de nada: copia de seguridad</span>
-        Conviene guardar el firmware de fábrica por si tu equipo tiene problemas de pantalla. En Windows, con el <em>Flash Download Tool V3.9.8</em> del fabricante (modo ESP32-S3 / <em>Developer</em>): elige el puerto y usa <em>Read Flash address 0x0 size 0x200000</em> para guardar 2 MB como <code>.bin</code>. Ese archivo puede volver a subirse para restaurar el estado original.
+        Conviene guardar el firmware de fábrica por si tu equipo tiene problemas de pantalla. En Windows, con el <em>Flash Download Tool V3.9.8</em> del fabricante (modo ESP32-S3 / <em>Developer</em>): elige el puerto y usa <em>Read Flash address 0x0 size 0x200000</em> para guardar 2 MB como <code>.bin</code>. Ese archivo puede volver a subirse para restaurar el estado original. Desde finales de 2025 también puede descargarlo el ESPTool web de Jason2866 (jason2866.github.io).
       </div>
 
       <div class="howto">
@@ -110,7 +145,7 @@
         <div class="howto__field">
           <span class="howto__label">Pasos</span>
           <ol class="steps">
-            <li>Descarga el firmware: <a href="http://www.hjberndt.de/dvb/targetI2S.zip">actual (≈397k)</a> · o el <a href="http://www.hjberndt.de/dvb/targetSEEK.zip">anterior (reserva)</a> · o el <a href="http://www.hjberndt.de/dvb/pocketSI4735DualCoreDecoderOld.html">legacy de mayo 2025</a>.</li>
+            <li>Descarga el <a href="http://www.hjberndt.de/dvb/targetTinySA.zip">firmware actual</a> (≈417 kB, noviembre de 2026). En la tabla de abajo están las otras versiones.</li>
             <li>Descomprime el ZIP en cualquier carpeta.</li>
             <li>Abre el <a href="https://adafruit.github.io/Adafruit_WebSerial_ESPTool/">WebSerial ESP-Tool</a> en el navegador.</li>
             <li>Pulsa <span class="ui">Connect</span> y conecta el radio encendido por cable USB; elige su puerto serie.</li>
@@ -124,6 +159,16 @@
           <p>Si el firmware se comporta raro, suele deberse a la memoria de un firmware previo: antes de transferir, borra todo con <span class="ui">Erase</span> en el ESP-Tool. Tras conectar, la herramienta detecta el chip ESP32-S3 y muestra mensajes como <code>Chip is ESP32-S3 … Stub running…</code>; el radio se apaga durante el proceso.</p>
         </div>
       </div>
+
+      <h3 id="versiones">Qué versión descargar</h3>
+      <div class="table-wrap"><table class="data-table">
+        <tr><th scope="col">Versión</th><th scope="col">Para qué sirve</th></tr>
+        <tr><td><a href="http://www.hjberndt.de/dvb/targetTinySA.zip">Actual</a></td><td>La opción normal. Incluye todo menos BLE.</td></tr>
+        <tr><td><a href="https://www.dropbox.com/scl/fi/9jzw44agnfcylkmpd4lkh/targetBLEtest.zip?rlkey=0lvboxi15v318c4qoag5wp7ob&amp;dl=1">BLE de prueba</a></td><td>Control inalámbrico, pensado para radios con el mando averiado. No tiene SSTV, WeFax ni espectro de audio, y va muy justa de memoria. Lee antes <a href="#remoto">Control remoto</a>.</td></tr>
+        <tr><td><a href="http://www.hjberndt.de/dvb/targetSEEK.zip">Anterior</a></td><td>Febrero de 2026. Reserva si la actual da problemas.</td></tr>
+        <tr><td><a href="http://www.hjberndt.de/dvb/pocketSI4735DualCoreDecoderOld.html">Legacy</a></td><td>Mayo de 2025.</td></tr>
+      </table></div>
+      <p class="small">Todas se graban en la dirección 0x0. Si un enlace falla, busca el nuevo en la <a href="http://www.hjberndt.de/dvb/pocketSI4735DualCoreDecoder.html#download">página original</a>. También existe un <a href="https://ats-mini-berndt-web-flasher.netlify.app/">instalador web multilingüe</a> de Pierre Ricard, enlazado por el autor.</p>
 
       <div class="howto">
         <h3>Flashear desde Android (móvil)</h3>
@@ -152,8 +197,8 @@
         </div>
       </div>
       <div class="figrow">
-        <figure><img src="img/miniV3serial.png" alt="Serial USB Terminal conmutando las líneas DTR/RTS"><figcaption>Conmutando líneas hasta el modo descarga.</figcaption></figure>
-        <figure><img src="img/miniV3flash.png" alt="App ESP32_Flash lista para flashear"><figcaption>ESP32_Flash con el binario seleccionado.</figcaption></figure>
+        <figure><img src="img/miniV3serial.png" width="270" height="229" loading="lazy" alt="Serial USB Terminal conmutando las líneas DTR/RTS"><figcaption>Conmutando líneas hasta el modo descarga.</figcaption></figure>
+        <figure><img src="img/miniV3flash.png" width="215" height="432" loading="lazy" alt="App ESP32_Flash lista para flashear"><figcaption>ESP32_Flash con el binario seleccionado.</figcaption></figure>
       </div>
     </section>
 
@@ -161,8 +206,8 @@
     <section id="primeros-pasos">
       <h2 class="section-title">Primeros pasos</h2>
       <p class="section-sub">Qué hacer la primera vez, con el radio recién flasheado y sin emisoras guardadas.</p>
-      <figure class="figure-float-right">
-        <img src="img/miniV3.png" alt="Pantalla en modo Info mostrando una emisora de FM">
+      <figure>
+        <img src="img/miniV3.png" width="335" height="160" loading="lazy" alt="Pantalla en modo Info mostrando una emisora de FM">
         <figcaption>Modo Info: emisora de FM, hora RDS, señal y trazador.</figcaption>
       </figure>
 
@@ -204,7 +249,7 @@
         </div>
         <div class="howto__field">
           <span class="howto__label">Cuándo usarlo</span>
-          <p>Escucha diaria de radio local; también para detectar aperturas (<em>overreach</em>).</p>
+          <p>Escucha diaria de radio local; también para detectar aperturas de propagación.</p>
         </div>
         <div class="howto__field">
           <span class="howto__label">Pasos</span>
@@ -217,7 +262,7 @@
         </div>
         <div class="howto__field">
           <span class="howto__label">Notas</span>
-          <p>El RadioText aparece bajo el nombre, en hasta tres líneas centradas (con diéresis correctas). Con la fecha mostrada e inactividad, la hora se muestra grande en el display de 7 segmentos. En domingo o festivo, la hora sale en rojo. Véase también <a href="#observar">trazador de señal, AFC y estéreo</a>.</p>
+          <p>El RadioText aparece bajo el nombre, en hasta tres líneas centradas (con acentos y diéresis correctos). Con la fecha mostrada e inactividad, la hora se muestra grande en el display de 7 segmentos. En domingo o festivo, la hora sale en rojo. Véase también <a href="#observar">trazador de señal, AFC y estéreo</a>.</p>
         </div>
       </div>
     </section>
@@ -251,7 +296,7 @@
         </div>
       </div>
       <figure>
-        <img src="img/capture.png" alt="ETM con Exterior en AM en 15520 kHz">
+        <img src="img/capture.png" width="328" height="178" loading="lazy" alt="ETM con Exterior en AM en 15520 kHz">
         <figcaption>Memoria ETM con señal fuerte en AM; los marcadores amarillos señalan otras estaciones oídas.</figcaption>
       </figure>
     </section>
@@ -292,14 +337,14 @@
       <p class="section-sub">Distintas formas de moverte por la banda según lo que necesites.</p>
 
       <div class="howto">
-        <h4>Fast Tune — recorrer la banda a mano</h4>
+        <h3>Fast Tune — recorrer la banda a mano</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Desacopla el mando de la lenta escala: con giros rápidos, los saltos de frecuencia se multiplican y la respuesta es inmediata.</p></div>
         <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Búsqueda manual rápida por la banda. Está activo por defecto.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span><p>Simplemente gira deprisa: aparece la frecuencia directa en amarillo. Gira despacio para el ajuste fino normal. Para volver a la sintonía antigua, usa el <a href="#longpress">menú de pulsación larga</a> (TuneFast).</p></div>
       </div>
 
       <div class="howto">
-        <h4>NUMPAD — introducir una frecuencia exacta</h4>
+        <h3>NUMPAD — introducir una frecuencia exacta</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Entrada numérica clásica de frecuencia (o de fecha/hora).</p></div>
         <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Para saltar lejos rápido (p. ej. de 198 kHz a 28500 kHz) sin pelear con el mando.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
@@ -310,11 +355,13 @@
             <li>Pulsa la tecla Intro (abajo a la derecha) para aplicar la frecuencia.</li>
           </ol>
         </div>
-        <div class="howto__field" id="numpad-hora"><span class="howto__label">Fecha y hora manual <span class="exp">feb 2026</span></span><p>El punto decimal solo actúa en FM. En SSB puede hacer falta ajustar el BFO. El NumPad también fija la <strong>hora/fecha manual</strong> cuando no hay RDS: introduce p. ej. <code>11.55</code> (las doce menos cinco) o <code>21.02.1989</code>. No distingue hora mundial de local. Útil para que <a href="#eibi">EiBi</a> y el <a href="#ibp">IBP</a> funcionen sin sincronización RDS.</p></div>
+        <div class="howto__field" id="numpad-hora"><span class="howto__label">Fecha y hora manual</span><p>El punto decimal solo actúa en FM. En SSB puede hacer falta ajustar el BFO. El NumPad también fija la <strong>hora/fecha manual</strong> cuando no hay RDS: introduce p. ej. <code>11.55</code> (las doce menos cinco) o <code>21.02.1989</code>. No distingue hora mundial de local. Útil para que <a href="#eibi">EiBi</a> y el <a href="#ibp">IBP</a> funcionen sin sincronización RDS.</p></div>
       </div>
 
+      <figure><img src="img/miniv3NumPad.jpg" width="180" height="202" loading="lazy" alt="Teclado numérico en la pantalla del radio"><figcaption>El NumPad: gira para elegir tecla, clic para escribirla.</figcaption></figure>
+
       <div class="howto">
-        <h4>Modos TUNE — qué hace el mando</h4>
+        <h3>Modos TUNE — qué hace el mando</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Cambia la función del mando entre frecuencia, memorias y bloqueo.</p></div>
         <div class="howto__field"><span class="howto__label">Opciones (menú <span class="ui">TUNE</span>)</span>
           <ul>
@@ -328,7 +375,7 @@
       </div>
 
       <div class="howto" id="seek">
-        <h4>SEEK Up/Down — búsqueda automática <span class="exp">experimental</span></h4>
+        <h3>SEEK Up/Down — búsqueda automática <span class="exp">experimental</span></h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Busca automáticamente la siguiente señal útil con un algoritmo propio, sin limitarse al rango de escala.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
@@ -340,14 +387,14 @@
       </div>
 
       <div class="howto" id="longpress">
-        <h4>Menú de pulsación larga — ajustes rápidos</h4>
+        <h3>Menú de pulsación larga — ajustes rápidos</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Mantén pulsado el mando para acceder a ajustes sin entrar al menú. El tiempo elige la función:</p></div>
         <div class="howto__field"><span class="howto__label">Tiempos</span>
           <ol>
             <li><em>Volume</em> (~0,5 s) — ajuste de volumen.</li>
             <li><em>TuneLock</em> (~1,5 s) — bloqueo del mando.</li>
             <li><em>TuneFast</em> (~2,5 s) — conmuta Fast-Tune / sintonía antigua.</li>
-            <li><em>Freeze</em> (~3,5 s) — congela la pantalla para guardar/exportar (bitmap, archivos USB, Slow/Fast, PlayList, tinte…).</li>
+            <li><em>Freeze</em> (~3,5 s) — congela la pantalla para guardar/exportar (bitmap, archivos USB, Slow/Fast, PlayList, tinte, pausa del tinySA…).</li>
           </ol>
         </div>
       </div>
@@ -361,7 +408,7 @@
       <div class="howto">
         <h3>Decodificar una señal RTTY</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Convierte una emisión de teletipo (p. ej. los partes del DWD) en texto en pantalla.</p></div>
-        <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Para leer radiofax meteorológico RTTY y señales de radioaficionados.</p></div>
+        <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Para leer partes meteorológicos por RTTY y teletipos de radioaficionados.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
             <li>Partiendo de FM: Menú <span class="ui">Station</span> → cualquier emisora.</li>
@@ -372,7 +419,7 @@
             <li>Pulsa de nuevo: aparece <strong>LOCKED</strong> y los errores disminuyen.</li>
           </ol>
         </div>
-        <div class="howto__field"><span class="howto__label">Notas</span><p>En modo <strong>LOCKED</strong> la pantalla se congela salvo el texto (no se actualizan batería, hora ni señal); un clic libera. Con <span class="ui">Store</span> guardas la frecuencia (con decimales) y el modo USB. Cambiar a FM apaga el decodificador. Opciones del decodificador: RTTY (50 baudios), RTTY45, RTTY75 y Morse.</p></div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>En modo <strong>LOCKED</strong> la pantalla se congela salvo el texto (no se actualizan batería, hora ni señal); un clic libera. Con <span class="ui">Store</span> guardas la frecuencia (con decimales) y el modo USB. Cambiar a FM apaga el decodificador. Opciones del decodificador: RTTY (50 baudios), RTTY45, RTTY75 y Morse. Desde abril de 2026 puedes afinar girando el mando sin salir de LOCKED, en pasos de 10 Hz.</p></div>
       </div>
 
       <div class="howto">
@@ -407,7 +454,7 @@
         <div class="howto__field"><span class="howto__label">Notas</span><p>Alternativa: analiza el sonido del altavoz con la app <a href="https://play.google.com/store/apps/details?id=org.intoorbit.spectrum">Spectroid</a> y deja el pico en 1000 Hz (en LSB, el pico derecho). Algunos ejemplares quedan ~180 Hz desviados.</p></div>
       </div>
       <figure>
-        <img src="img/miniV3spec.png" alt="Espectro del tono RTTY ajustado a 1000 Hz">
+        <img src="img/miniV3spec.png" width="354" height="233" loading="lazy" alt="Espectro del tono RTTY ajustado a 1000 Hz">
         <figcaption>Espectro del tono RTTY afinado a 1000 Hz en USB.</figcaption>
       </figure>
 
@@ -425,7 +472,7 @@
         <div class="howto__field"><span class="howto__label">Notas</span><p>El búfer recoge mensajes RTTY (entre ZCZC y NNNN), Morse, resultados <a href="#eibi">EiBi</a> en AM y texto RDS en FM. Indicadores arriba a la derecha: bucles de prueba RYRY y grabación de mensaje.</p></div>
       </div>
       <figure>
-        <img src="img/miniV3term1.png" alt="Terminal con scroll y fuente monoespaciada">
+        <img src="img/miniV3term1.png" width="320" height="179" loading="lazy" alt="Terminal con scroll y fuente monoespaciada">
         <figcaption>Terminal con scroll en el Mini-Radio.</figcaption>
       </figure>
 
@@ -436,7 +483,7 @@
         <div class="howto__field"><span class="howto__label">Pasos</span><p>Tiende un puente de cable del <strong>pin 8</strong> del CI amplificador a <strong>IO11</strong> del ESP32-S3. A partir de <span class="ui">Volume</span> 30+ se detectan tonos en torno a 1 kHz. La decodificación corre en el segundo núcleo (detector Goertzel), sin afectar al control del radio.</p></div>
       </div>
       <figure>
-        <a href="img/ESP32IO11.png"><img src="img/ESP32IO11.png" alt="Modificación con un puente de cable a IO11"></a>
+        <a href="img/ESP32IO11.png"><img src="img/ESP32IO11.png" width="320" height="212" loading="lazy" alt="Modificación con un puente de cable a IO11"></a>
         <figcaption>El puente de cable hacia IO11.</figcaption>
       </figure>
     </section>
@@ -446,7 +493,7 @@
       <h2 class="section-title">Recibir imágenes SSTV</h2>
       <div class="req req--mic">Requiere el <a href="#hardware-i2s">micrófono I2S INMP441</a>.</div>
       <div class="howto">
-        <h3>Decodificar una imagen SSTV (Martin 1/2)</h3>
+        <h3>Decodificar una imagen SSTV</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Convierte el sonido SSTV de los radioaficionados en una imagen en color a pantalla completa (320×256).</p></div>
         <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Sobre todo los fines de semana, en 14230 kHz USB.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
@@ -454,17 +501,25 @@
             <li>Menú <span class="ui">Stations</span> → <span class="ui">swRadioGold</span> (banda ALL en AM).</li>
             <li>Menú <span class="ui">Mode</span> → <span class="ui">USB</span>.</li>
             <li>Menú <span class="ui">ETM</span> y clic (estaciones SSB preconfiguradas).</li>
-            <li>Gira el mando 11 veces a la izquierda → 14230 kHz (vale también YouTube o Web-SDR).</li>
+            <li>Gira el mando 12 veces a la izquierda → 14230 kHz (vale también YouTube o Web-SDR).</li>
             <li>Menú <span class="ui">Volume</span> → señal claramente audible.</li>
-            <li>Menú <span class="ui">Decoder</span> → <span class="ui">Martin 1</span> y clic: pantalla completa al haber señal.</li>
+            <li>Menú <span class="ui">Decoder</span> → <span class="ui">SSTV</span> y clic: aparece <strong>DETECT</strong> y el radio espera el inicio de una transmisión.</li>
+            <li>Al reconocer el modo, dibuja la imagen y después vuelve a DETECT. Mantén pulsado el mando para salir.</li>
           </ol>
         </div>
-        <div class="howto__field"><span class="howto__label">Notas</span><p>Solo modos Martin 1 y 2; otros modos se ven con colores desplazados pero a veces reconocibles. Tras la línea 256 el decodificador espera; girar a la derecha lo mantiene en pausa, a la izquierda continúa. Una pulsación larga «más larga» sale. Si te resulta demasiado colorido, conmuta a <a href="#pantalla">escala de grises</a>.</p></div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>Desde julio de 2026 el modo se detecta solo, si se oye limpio el comienzo de la transmisión. Gira el mando para elegir tú el decodificador. La pantalla muestra 170 líneas; después la imagen se desplaza para dibujar las 85 restantes. Para practicar sirven los vídeos de <a href="https://www.youtube.com/@SSTVRadio/videos">SSTV Radio</a>. Si prefieres verla sin color, conmuta a <a href="#pantalla">escala de grises</a>.</p></div>
       </div>
-      <figure>
-        <img src="img/miniv3_sstvr.jpg" alt="Imagen SSTV en color recibida en pantalla">
-        <figcaption>Imagen SSTV decodificada en la pantalla del radio.</figcaption>
-      </figure>
+      <div class="table-wrap"><table class="data-table">
+        <tr><th scope="col">Modo</th><th scope="col">Qué obtienes</th></tr>
+        <tr><td>Martin 1 · 2</td><td>Imagen en color.</td></tr>
+        <tr><td>Scottie 1 · 2</td><td>Imagen en color.</td></tr>
+        <tr><td>Raw B/W</td><td>Imagen en blanco y negro, reconocible en muchos formatos sin decodificador propio.</td></tr>
+        <tr><td>Solo detección</td><td>Scottie DX, Robot 36 y 72, PD 50, 90, 120, 160, 180, 240 y 290. Muestra el nombre del modo; prueba Raw B/W para ver la imagen.</td></tr>
+      </table></div>
+      <div class="figrow">
+        <figure><a href="img/miniv4detect.jpg"><img src="img/miniv4detect.jpg" width="515" height="450" loading="lazy" alt="Menú Decoder con SSTV elegido y el indicador DETECT"></a><figcaption>SSTV en DETECT, a la espera en 14230 kHz.</figcaption></figure>
+        <figure><a href="img/miniv3_sstvr.jpg"><img src="img/miniv3_sstvr.jpg" width="320" height="191" loading="lazy" alt="Imagen SSTV en color recibida en pantalla"></a><figcaption>Imagen SSTV decodificada en el radio.</figcaption></figure>
+      </div>
     </section>
 
     <!-- ---------- WEFAX ---------- -->
@@ -489,14 +544,14 @@
         <div class="howto__field"><span class="howto__label">Notas</span><p>El decodificador pasa por búsqueda → fase (<em>phasing</em>) → imagen. Girando el mando durante la recepción desplazas el inicio del mapa. Pulsación larga para salir. Un tono de 2250 Hz = blanco (lo que el DWD envía en reposo). WeFax por Web-SDR no da imágenes estables.</p></div>
       </div>
       <figure>
-        <img src="img/miniv3faxdwd.jpg" alt="Mapa meteorológico del DWD decodificado">
+        <img src="img/miniv3faxdwd.jpg" width="320" height="342" loading="lazy" alt="Mapa meteorológico del DWD decodificado">
         <figcaption>Mapa del tiempo del DWD en la pantalla del radio.</figcaption>
       </figure>
 
       <!-- Montaje hardware I2S -->
       <h3 id="hardware-i2s">Montaje del micrófono I2S</h3>
       <div class="howto">
-        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Añade un micrófono digital INMP441 que entrega audio I2S de alta resolución para los decodificadores de imagen.</p></div>
+        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Añade un micrófono digital INMP441 que entrega audio I2S de alta resolución para los decodificadores de imagen y el <a href="#espectro">espectro de audio</a>.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
             <li>Coloca el módulo INMP441 (14 mm) detrás del altavoz, en la carcasa V1.</li>
@@ -505,13 +560,13 @@
           </ol>
         </div>
         <div class="howto__field"><span class="howto__label">Notas</span>
-          <div class="warn">Las líneas digitales 12/13/14 sin apantallar provocan <strong>interferencias</strong> en el radio cuando se usa un decodificador I2S. El I2S queda activo hasta apagar; si no se invoca, no molesta. Un truco usado en desarrollo: dejar el equipo modificado en modo <em>mute</em> como decodificador, recibiendo por micrófono la señal limpia de un segundo radio.</div>
+          <div class="warn">Las líneas digitales 12/13/14 sin apantallar provocan <strong>interferencias</strong> en el radio mientras funciona una función I2S. Desde junio de 2026 el firmware apaga el I2S en cuanto deja de usarse. Un truco usado en desarrollo: dejar el equipo modificado en modo <em>mute</em> como decodificador, recibiendo por micrófono la señal limpia de un segundo radio.</div>
         </div>
       </div>
       <div class="figrow">
-        <figure><a href="img/miniv3I2Smike.jpg"><img src="img/miniv3I2Smike.jpg" alt="Módulo INMP441 montado tras el altavoz"></a></figure>
-        <figure><a href="img/miniv3I2S.jpg"><img src="img/miniv3I2S.jpg" alt="Esquema de conexión del micrófono I2S"></a></figure>
-        <figure><a href="img/miniv3_i2s_esptab.jpg"><img src="img/miniv3_i2s_esptab.jpg" alt="Tabla de conexiones de la ampliación"></a><figcaption>Resumen de conexiones.</figcaption></figure>
+        <figure><a href="img/miniv3I2Smike.jpg"><img src="img/miniv3I2Smike.jpg" width="200" height="334" loading="lazy" alt="Módulo INMP441 montado tras el altavoz"></a></figure>
+        <figure><a href="img/miniv3I2S.jpg"><img src="img/miniv3I2S.jpg" width="676" height="456" loading="lazy" alt="Esquema de conexión del micrófono I2S"></a></figure>
+        <figure><a href="img/miniv3_i2s_esptab.jpg"><img src="img/miniv3_i2s_esptab.jpg" width="1165" height="433" loading="lazy" alt="Tabla de conexiones de la ampliación"></a><figcaption>Resumen de conexiones.</figcaption></figure>
       </div>
     </section>
 
@@ -537,8 +592,8 @@
         <div class="howto__field"><span class="howto__label">Notas</span><p>Cada baliza emite su indicativo y cuatro portadoras (100/10/1/0,1 W), 10 s por frecuencia. El decodificador Morse integrado no es ideal con estas señales esporádicas. Horario y detalles: <a href="https://iaruhfbeacons.wordpress.com/schedule-of-ibp-ncdxf-beacon-transmissions/">schedule</a> · <a href="https://www.ncdxf.org/beacon/">NCDXF</a>.</p></div>
       </div>
       <div class="figrow">
-        <figure><a href="https://www.ncdxf.org/beacon/"><img src="img/IBP.jpg" alt="Mapa del proyecto internacional de balizas"></a></figure>
-        <figure><img src="img/IBPme.jpg" alt="Memorias configuradas para las balizas IBP"></figure>
+        <figure><a href="https://www.ncdxf.org/beacon/"><img src="img/IBP.jpg" width="320" height="211" loading="lazy" alt="Mapa del proyecto internacional de balizas"></a></figure>
+        <figure><img src="img/IBPme.jpg" width="328" height="163" loading="lazy" alt="Memorias configuradas para las balizas IBP"></figure>
       </div>
     </section>
 
@@ -561,6 +616,34 @@
         <div class="howto__field"><span class="howto__label">Notas</span><p>Usa el paso (Step) de AM, idealmente 5 kHz. En FM, útil en Sporadic-E para ver señales por debajo de 87 MHz; la recepción apta para RDS se marca con un trazo vertical.</p></div>
       </div>
 
+      <div class="figrow">
+        <figure><a href="img/fmwater.png"><img src="img/fmwater.png" width="320" height="327" loading="lazy" alt="Cascada en FM"></a><figcaption>Cascada en FM, con 4 MHz a la vista.</figcaption></figure>
+        <figure><a href="img/amwater.png"><img src="img/amwater.png" width="320" height="291" loading="lazy" alt="Cascada en AM"></a><figcaption>Cascada en AM: actividad en una banda de radioaficionados.</figcaption></figure>
+      </div>
+      <div class="howto">
+        <h3>Escáner ETM con preescucha <span class="exp">experimental</span></h3>
+        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Recorre en silencio el tramo visible de la escala (400 kHz en AM/SSB, 4 MHz en FM) y sube el volumen un rato en cada señal que merece la pena.</p></div>
+        <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Para vigilar señales esporádicas. El autor lo usa en 3700 y 7200 kHz LSB, 6000 kHz AM, 14200 kHz USB y 27200 kHz AM (CB).</p></div>
+        <div class="howto__field"><span class="howto__label">Pasos</span>
+          <ol class="steps">
+            <li>Sintoniza el centro del tramo. En SSB, deja el BFO en 0 Hz.</li>
+            <li>Ajusta el <a href="#backlight">brillo a 34 o 35</a>.</li>
+            <li>Llama <span class="ui">ETM</span>. Gira el mando para parar donde estés, o haz clic para volver a la frecuencia inicial.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="howto">
+        <h3>Escanear tus memorias</h3>
+        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Da un repaso con preescucha a las emisoras guardadas.</p></div>
+        <div class="howto__field"><span class="howto__label">Pasos</span>
+          <ol class="steps">
+            <li>Pon <span class="ui">TUNE</span> en modo MEM y elige la memoria de inicio.</li>
+            <li>Ajusta el <a href="#backlight">brillo a 36 o 37</a>.</li>
+            <li>Llama <span class="ui">ETM</span>. Durante el escaneo aparece una <em>S</em> en lugar de la <em>M</em>.</li>
+          </ol>
+        </div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>Desde <strong>M01</strong> recorre todas las memorias. Desde cualquier otra, solo las del modo actual (FM, AM, LSB o USB). Con TUNE en modo ETM recorre los resultados temporales del último barrido (desde octubre de 2026).</p></div>
+      </div>
       <div class="howto">
         <h3>Band Monitor — ocupación a lo largo de 5 horas <span class="exp">experimental</span></h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Construye lentamente una gráfica de ocupación de 400 kHz: eje X = tiempo (5 h en tramos de 15 min), eje Y = frecuencia.</p></div>
@@ -568,15 +651,34 @@
         <div class="howto__field"><span class="howto__label">Notas</span><p>Marcas amarillas = buena calidad; azul = solo cierta intensidad. Abajo: frecuencia de barrido, tensión de batería y minuto actual. Con la hora por RDS, las marcas son en hora local.</p></div>
       </div>
       <figure>
-        <a href="img/miniv3Monitor.jpg"><img src="img/miniv3Monitor.jpg" alt="Gráfica del Band Monitor a lo largo de cinco horas"></a>
+        <a href="img/miniv3Monitor.jpg"><img src="img/miniv3Monitor.jpg" width="642" height="579" loading="lazy" alt="Gráfica del Band Monitor a lo largo de cinco horas"></a>
         <figcaption>Band Monitor: ocupación de la banda durante cinco horas.</figcaption>
       </figure>
+
+      <div class="howto" id="espectro">
+        <h3>Espectro y cascada de audio <span class="exp">experimental</span></h3>
+        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Muestra el espectro del sonido con sus picos y una cascada de 24 píxeles por segundo. No decodifica: ayuda a identificar señales desconocidas, como FT4, por su aspecto.</p></div>
+        <div class="howto__field"><span class="howto__label">Necesitas</span><p>El <a href="#hardware-i2s">micrófono I2S INMP441</a>. Al oír por micrófono, también sirve para otro radio o un navegador web.</p></div>
+        <div class="howto__field"><span class="howto__label">Pasos</span>
+          <ol class="steps">
+            <li>Ajusta el <a href="#backlight">brillo a 22, 52 o 92</a>.</li>
+            <li>Si la señal es débil o satura, cambia <span class="ui">SoftMute</span>: la ganancia del micrófono es SoftMute ÷ 15.</li>
+            <li>Compara lo que ves con la <a href="https://www.sigidwiki.com/wiki/Signal_Identification_Guide">guía de identificación de señales</a> de sigidwiki.</li>
+          </ol>
+        </div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>Después de usar WeFax o SSTV puede que tengas que volver a elegir el brillo.</p></div>
+      </div>
+      <div class="figrow">
+        <figure><a href="img/miniv4_i2sFall.jpg"><img src="img/miniv4_i2sFall.jpg" width="474" height="410" loading="lazy" alt="Cascada de audio de una señal FT4 en 14080 kHz"></a><figcaption>Señal FT4 en 14080 kHz: la cascada sustituye al trazador.</figcaption></figure>
+      </div>
 
       <div class="howto">
         <h3>Trazador de señal, AFC, estéreo y mono</h3>
         <div class="howto__field"><span class="howto__label">Trazador de señal</span><p>Con <a href="#backlight">brillo 20, 50 o 90</a> (y sin decodificador), registra la intensidad y calidad durante un minuto. Con hora RDS, la línea vertical es un segundero.</p></div>
         <div class="howto__field"><span class="howto__label">AFC (afinado fino)</span><p>Unas flechas indican la desviación de frecuencia; el punto central se enciende cuando la emisora está bien sintonizada y fuerte. Útil tras un ETM en AM.</p></div>
         <div class="howto__field"><span class="howto__label">Estéreo / mono</span><p>El rótulo STEREO aparece a partir del 95 % de separación (antes, con el porcentaje de blend). Con <a href="#backlight">brillo 47/46</a> fuerzas mono temporal (quita el siseo); con 48/49 silencias un canal estéreo (efecto estéreo con dos equipos).</p></div>
+        <div class="howto__field"><span class="howto__label">Ganancia (Gain/AGC)</span><p>Desde junio de 2026 el menú 6 muestra ganancia en vez de atenuación: más valor, más señal. El nivel aparece como una línea verde fina sobre la palabra SIGNAL.</p></div>
+        <div class="howto__field"><span class="howto__label">Estado guardado</span><p>Los dos puntos tras la palabra SIGNAL indican que el estado actual está guardado. Si faltan, hay cambios pendientes; se guardan con retraso a propósito para desgastar menos la memoria.</p></div>
       </div>
 
       <div class="howto" id="eibi">
@@ -586,15 +688,71 @@
           <ol class="steps">
             <li>Con el radio en <a href="#archivos">modo USB Flash</a>, guarda en él <a href="http://www.eibispace.de/dx/eibi.txt">eibi.txt</a> y <a href="http://www.eibispace.de/dx/README.TXT">README.txt</a> (con esa grafía exacta).</li>
             <li>Para la distancia, añade tu posición en <a href="#settings">setting.txt</a>: <code>home 51.198455, 6.879572</code>.</li>
-            <li>Reinicia el radio con los archivos presentes. Al fijar una frecuencia, tras un rato comienza la búsqueda (SEARCH) y se muestran los datos.</li>
+            <li>Reinicia el radio con los archivos presentes. Al fijar una frecuencia, comienza la búsqueda (SEARCH) y se muestran los datos.</li>
           </ol>
         </div>
-        <div class="howto__field"><span class="howto__label">Notas</span><p>La búsqueda corre en el núcleo 2, sin frenar la recepción (<strong>EiBi-Fast</strong> cachea los últimos resultados para mostrarlos sin demora). Sin hora RDS se muestra la primera entrada; con hora se respetan las indicaciones UTC. No considera región de destino: corrige editando el texto si hace falta.</p></div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>La búsqueda corre en el núcleo 2, sin frenar la recepción. Desde julio de 2026 tarda milisegundos, siempre que el sistema de archivos de la unidad USB no tenga errores, y las distancias también son correctas en el <strong>hemisferio sur</strong>. Sin hora RDS se muestra la primera entrada; con hora se respetan las indicaciones UTC. No considera la región de destino, así que a veces acierta con la frecuencia pero no con la emisora.</p></div>
+        <div class="howto__field"><span class="howto__label">Editar la lista</span><p>Abre <code>eibi.txt</code> directamente desde la unidad USB del radio, cámbialo, guarda, cierra el editor, expulsa la unidad y reinicia. No lo edites en otra carpeta para luego sobrescribirlo: puede dañar el sistema de archivos. Para renovar la lista entera, pega el contenido nuevo encima del antiguo en el editor.</p></div>
       </div>
-      <figure>
-        <a href="img/miniv3TX.jpg"><img src="img/miniv3TX.jpg" alt="Ubicación del transmisor y distancia calculada"></a>
-        <figcaption>Ubicación del transmisor en texto claro y distancia en km.</figcaption>
-      </figure>
+      <div class="figrow">
+        <figure><a href="img/miniv3TX.jpg"><img src="img/miniv3TX.jpg" width="727" height="434" loading="lazy" alt="Ubicación del transmisor y distancia calculada"></a><figcaption>Ubicación del transmisor en texto claro y distancia en km.</figcaption></figure>
+        <figure><a href="img/miniv3eibi.png"><img src="img/miniv3eibi.png" width="459" height="579" loading="lazy" alt="Información adicional bajo el nombre de la estación"></a><figcaption>Datos de EiBi bajo el nombre de la emisora.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ---------- TINYSA ---------- -->
+    <section id="tinysa">
+      <h2 class="section-title">Conectar un analizador tinySA <span class="exp">experimental</span></h2>
+      <p class="section-sub">Desde noviembre de 2026 el radio y un <a href="https://www.tinysa.org/wiki/">tinySA Basic</a> pueden seguirse la frecuencia mutuamente: el analizador muestra la banda y el radio la hace sonar.</p>
+      <div class="figrow">
+        <figure><a href="img/miniv4SAfoto.jpg"><img src="img/miniv4SAfoto.jpg" width="320" height="319" loading="lazy" alt="Mini-Radio y tinySA conectados"></a><figcaption>Los dos equipos conectados y con la misma antena.</figcaption></figure>
+        <figure><a href="img/miniv4tinySA.jpg"><img src="img/miniv4tinySA.jpg" width="663" height="794" loading="lazy" alt="Pantalla del tinySA con la banda de 49 metros"></a><figcaption>La banda de 49 m en el tinySA.</figcaption></figure>
+      </div>
+      <div class="howto">
+        <h3>Cablear los dos equipos</h3>
+        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Une los puertos serie UART de ambas placas. Los dos trabajan a 3,3 V. No se usa el USB.</p></div>
+        <div class="howto__field"><span class="howto__label">Conexiones</span>
+          <ul>
+            <li><strong>TX</strong> del radio (UART0 del ESP32-S3) → <strong>RX</strong> del tinySA</li>
+            <li><strong>RX</strong> del radio → <strong>TX</strong> del tinySA</li>
+            <li><strong>GND</strong> con <strong>GND</strong>; imprescindible, aunque puede llegar por la malla del cable SMA o por USB</li>
+          </ul>
+        </div>
+        <div class="howto__field"><span class="howto__label">Pasos</span>
+          <ol class="steps">
+            <li>Con todo apagado, haz las conexiones y comprueba que no hay cortocircuitos junto al ESP32.</li>
+            <li>Enciende primero el radio y después el tinySA, para que este no reciba los mensajes de arranque.</li>
+            <li>En el tinySA elige <span class="ui">CONFIG</span> → <span class="ui">MORE</span> → <span class="ui">CONNECTION</span> → <span class="ui">SERIAL</span>. Deja de atender al USB.</li>
+            <li>Prueba la conexión con <a href="#backlight">brillo 56</a> + Freeze: el tinySA debe pausarse.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="figrow">
+        <figure><a href="img/miniv4SAtinyBlock.jpg"><img src="img/miniv4SAtinyBlock.jpg" width="600" height="203" loading="lazy" alt="Esquema: TX y RX cruzados entre Mini-Radio y tinySA"></a><figcaption>TX y RX van cruzados.</figcaption></figure>
+        <figure><a href="img/miniv4SAesp.jpg"><img src="img/miniv4SAesp.jpg" width="673" height="460" loading="lazy" alt="Posición de TX, RX y GND en el ESP32-S3"></a><figcaption>TX, RX y GND en el radio.</figcaption></figure>
+        <figure><a href="img/miniv4SAtiny.jpg"><img src="img/miniv4SAtiny.jpg" width="269" height="480" loading="lazy" alt="Posición de los contactos UART en la placa del tinySA"></a><figcaption>Los contactos UART, en el borde de la placa del tinySA.</figcaption></figure>
+      </div>
+      <div class="howto">
+        <h3>Elegir quién sigue a quién</h3>
+        <div class="howto__field"><span class="howto__label">El tinySA sigue al radio</span><p>Pon <span class="ui">SoftMute</span> en <strong>3</strong>. La frecuencia del radio pasa a ser el centro (CENTER) del analizador. Con SPAN de 400 kHz, las dos escalas coinciden.</p></div>
+        <div class="howto__field"><span class="howto__label">El radio sigue al tinySA</span><p>Pon <span class="ui">SoftMute</span> en <strong>4</strong>. El radio sintoniza el marcador 1, que puedes mover con el dedo. Con el marcador en TRACKING sigue siempre a la emisora más fuerte. Girar el mando del radio pone SoftMute en 5 e interrumpe el seguimiento.</p></div>
+        <div class="howto__field"><span class="howto__label">Pausar o reanudar</span><p><a href="#backlight">Brillo 56</a> + Freeze.</p></div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>Los dos seguimientos funcionan solo en AM, no en FM. Si el radio salta demasiado de una emisora a otra, activa el modo MAX DECAY en TRACE/CALC del tinySA.</p></div>
+      </div>
+      <div class="howto">
+        <h3>Ajustes del tinySA para la banda de 49 m</h3>
+        <div class="howto__field"><span class="howto__label">Ajustes</span>
+          <pre><code>FREQUENCY / START 5800 kHz
+FREQUENCY / STOP 6200 kHz
+LEVEL / REF LEVEL / MANUAL / -20
+DISPLAY / WATERFALL
+DISPLAY / SWEEP ACCURACY / FAST
+MARKER / MODIFY MARKERS / MARKER 1 / TRACKING
+CONFIG / MORE / MINIMUM GRIDLINES / 4
+CONFIG / MORE / CONNECTION / SERIAL</code></pre>
+        </div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>Son los que usa el autor con una antena activa exterior. En onda media, pon el paso del radio a 9 kHz para que encaje con la rejilla de emisoras. Detalles en la <a href="http://www.hjberndt.de/dvb/TinaSA_MiniRadio.html">página original</a>, en alemán.</p></div>
+      </div>
     </section>
 
     <!-- ---------- ARCHIVOS ---------- -->
@@ -613,7 +771,15 @@
           </ol>
         </div>
         <div class="howto__field"><span class="howto__label">Notas</span>
-          <div class="warn">No es una memoria USB real: el flash del ESP32-S3 admite del orden de &gt;100 000 escrituras. Si se comporta raro, formatéalo desde el PC (borra los archivos, no el firmware). Detalles de recuperación con el <a href="https://adafruit.github.io/Adafruit_WebSerial_ESPTool/">WebSerial ESPTool</a>.</div>
+          <div class="warn">No es una memoria USB real: el flash del ESP32-S3 admite del orden de &gt;100 000 escrituras. Si se comporta raro, formatéalo desde el PC (borra los archivos, no el firmware). Expúlsalo siempre después de escribir.</div>
+        </div>
+        <div class="howto__field"><span class="howto__label">Si no aparece la unidad</span>
+          <ol class="steps">
+            <li>Borra todo con <em>Erase</em> en el <a href="https://adafruit.github.io/Adafruit_WebSerial_ESPTool/">WebSerial ESPTool</a> y vuelve a flashear en 0x0. Se pierden memorias y archivos.</li>
+            <li>Enciende el radio y déjalo funcionar más de 10 segundos. Apágalo.</li>
+            <li>Enciéndelo con el mando pulsado: aparece la unidad, vacía.</li>
+            <li>Reinicia normalmente y repite el paso anterior: ahora debe contener <code>test.txt</code>.</li>
+          </ol>
         </div>
       </div>
 
@@ -624,41 +790,41 @@
             <li><code>mem.txt</code> — memorias. Primera línea <code>9999</code>; formato <em>memoria,frecuencia,banda,mode,BFO</em>.</li>
             <li><code>user.txt</code> — lista de estaciones AM. Primera línea <code>9998</code>; formato <em>frecuencia,nombre</em>.</li>
             <li id="settings"><code>setting.txt</code> — ajustes. Primera línea <code>9997</code> (p. ej. <code>battery 1</code>, <code>home …</code>, <code>tint 55000</code>, <code>slow 1</code>, <code>seek 0</code>). Exporta <code>settings.txt</code> (con <em>s</em>) con brillo 54 + Freeze; renómbralo a <code>setting.txt</code> para importarlo.</li>
+            <li><code>eibi.txt</code> y <code>README.txt</code> — lista de emisoras y ubicaciones de <a href="#eibi">EiBi</a>.</li>
             <li><code>playlist.txt</code> — <a href="#playlist">programación horaria</a>.</li>
             <li><code>greyscale</code> / <code>inverse</code> / <code>rotate</code> — archivos vacíos que activan modos de <a href="#pantalla">pantalla</a>.</li>
+            <li><code>noserial</code> — archivo vacío que suprime gran parte de la salida serie automática. Muy recomendable con BLE.</li>
+            <li><code>ble</code> — archivo vacío que activa <a href="#ble">BLE</a> a los 30 s de encender (solo en la versión BLE).</li>
           </ul>
         </div>
         <div class="howto__field"><span class="howto__label">Exportar (Freeze)</span><p>Con <a href="#longpress">Freeze</a> y el <a href="#backlight">brillo</a> correspondiente se crean: 51 <code>memo.txt</code> · 52 <code>stations.txt</code> · 53 <code>etm.txt</code> · 54 <code>settings.txt</code> · 55 <code>playlist.txt</code> · 50 captura BMP · 66 <code>logfile.txt</code>.</p></div>
         <div class="howto__field"><span class="howto__label">Ver en terminal vs. guardar</span><p>Con <em>SoftMute = 0</em>, ese mismo gesto <strong>muestra</strong> el archivo en el terminal en lugar de guardarlo (útil para revisarlo). Con cualquier otro valor, lo guarda/sobrescribe.</p></div>
         <div class="howto__field"><span class="howto__label">Aviso</span><p>Para una fecha de creación correcta, sincroniza la hora (RDS/NumPad). Un <code>mem.txt</code> presente al arrancar sobrescribe las memorias guardadas.</p></div>
       </div>
-      <figure class="figure-float-right">
-        <a href="img/miniv3eibi.png"><img src="img/miniv3eibi.png" alt="Información adicional bajo el nombre de la estación"></a>
-        <figcaption>Datos adicionales mostrados bajo el nombre de la emisora.</figcaption>
-      </figure>
-
       <div class="howto">
         <h3>Intercambiar datos por puerto serie</h3>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>A 9600 baudios, con un terminal (CoolTerm en escritorio o <a href="https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal">Serial USB Terminal</a> en Android), exporta/importa listas y capturas.</p></div>
-        <div class="howto__field"><span class="howto__label">Comandos (un carácter, sin Intro)</span>
+        <div class="howto__field"><span class="howto__label">Comandos (sin Intro)</span>
           <ul>
             <li><code>1</code> — exporta una captura BMP (≈160k binarios).</li>
             <li><code>3</code> — activa/desactiva la salida serie no solicitada.</li>
             <li><code>4</code> / <code>5</code> — exportan las memorias / la lista de estaciones AM como texto.</li>
-            <li>cualquier carácter — exporta la memoria ETM actual.</li>
+            <li>cualquier otro carácter — exporta la lista ETM actual. Desde octubre de 2026 muchas letras son además <a href="#remoto">órdenes de control</a>.</li>
             <li><code>9999</code> / <code>9998</code> — importan memorias / estaciones desde un archivo de texto.</li>
             <li><code>erase</code> o <code>del</code> — borran las listas de usuario; <code>user</code> cuenta entradas; <code>log</code> vuelca el búfer RTTY.</li>
           </ul>
         </div>
         <div class="howto__field"><span class="howto__label">Gestión de archivos (Copy/Type/Remove/Rename)</span>
           <p>Para operar sobre el USB Flash por serie, la primera línea manda. Ejemplos:</p>
-          <pre><code>copy setting.txt        ← copia lo que sigue como setting.txt
+          <pre><code>copy setting.txt
 9997
-battery 2
-
-type setting.txt        ← muestra el archivo en el terminal
-remove setting.txt      ← borra el archivo (sin vuelta atrás)
-rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
+battery 2</code></pre>
+          <p>Copia todo lo que sigue a la primera línea en <code>setting.txt</code>. Las demás órdenes son de una sola línea:</p>
+          <ul>
+            <li><code>type setting.txt</code> — muestra el archivo en el terminal.</li>
+            <li><code>remove setting.txt</code> — lo borra, sin vuelta atrás.</li>
+            <li><code>rename eibi.txt eibi.tmp</code> — lo renombra; en este caso, para desactivar EiBi.</li>
+          </ul>
         </div>
         <div class="howto__field"><span class="howto__label">Aviso</span>
           <div class="warn">Desactiva el control de flujo por hardware (RTS/DTR) en el terminal, o al abrir el puerto se resetea el ESP32-S3. Un <strong>cable de datos USB-C</strong> (p. ej. de una batería externa) puede enviar datos y frenar mucho el firmware: usa un <strong>cable de carga sencillo</strong>.</div>
@@ -672,12 +838,101 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
           <ol class="steps">
             <li>Crea <code>playlist.txt</code> en el USB con líneas <em>hora memoria duración</em>:</li>
           </ol>
-          <pre><code>...
-09:00 21 60      ← a las 09:00 reproduce Mem21 durante 60 min
-...</code></pre>
+          <pre><code>09:00 21 60</code></pre>
+          <p>Este ejemplo reproduce la memoria 21 a las 09:00, hora local, durante 60 minutos.</p>
           <p>Presente al encender, se activa y se comprueba una vez por minuto. Con <a href="#backlight">brillo 55</a> + Freeze (SoftMute=0) la ves en el terminal; con SoftMute≠0 conmuta activo/inactivo.</p>
         </div>
         <div class="howto__field"><span class="howto__label">Notas</span><p>La PlayList vive solo en el USB Drive, no en RAM. También puede crearse por serie con <em>Copy</em>.</p></div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTROL REMOTO ---------- -->
+    <section id="remoto">
+      <h2 class="section-title">Control remoto por USB y BLE</h2>
+      <p class="section-sub">Desde octubre de 2026 el radio obedece órdenes de texto por el puerto serie. Permite usarlo con el mando averiado, un fallo frecuente, o programar secuencias.</p>
+      <div class="howto">
+        <h3>Controlar el radio desde el móvil o el PC</h3>
+        <div class="howto__field"><span class="howto__label">Por USB</span><p>Con el firmware normal. En Android, <a href="https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal">Serial USB Terminal</a>; en Windows, <a href="https://github.com/healthywalk/Serial_Terminal_plus">Serial Terminal Plus</a>.</p></div>
+        <div class="howto__field"><span class="howto__label">Por BLE</span><p>Solo con la <a href="#versiones">versión BLE</a>. En Android, <a href="https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal">Serial Bluetooth Terminal</a>; en Windows, <a href="https://github.com/healthywalk/BLE-Serial-Terminal">BLE-Serial-Terminal</a>. Sirve cualquier terminal BLE con el perfil Nordic nRF51822.</p></div>
+        <div class="howto__field"><span class="howto__label">Pasos</span>
+          <ol class="steps">
+            <li>Conecta el terminal y <strong>desactiva el fin de línea</strong> (CR/LF): las órdenes son solo caracteres.</li>
+            <li>Envía <code>3</code> para callar la salida automática del radio.</li>
+            <li>Envía <code>?</code> para comprobar que responde.</li>
+            <li>Asigna órdenes a los botones de la app. El autor ofrece su configuración para <a href="http://www.hjberndt.de/dvb/serial_bluetooth_terminal_cfg.txt">Android</a> y para <a href="http://www.hjberndt.de/dvb/BLESerialTerminal_buttons.txt">Windows</a>, lista para importar.</li>
+          </ol>
+        </div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>Conectar un PC por USB suele meter ruido en la recepción. Un aislador USB con ADUM3160 lo reduce mucho.</p></div>
+      </div>
+      <div class="figrow">
+        <figure><a href="img/miniv4BLEbuttons.jpg"><img src="img/miniv4BLEbuttons.jpg" width="571" height="494" loading="lazy" alt="Panel de botones en Serial Bluetooth Terminal"></a><figcaption>Panel de botones creado en la app de Android.</figcaption></figure>
+        <figure><a href="img/miniv4USB2USB.jpg"><img src="img/miniv4USB2USB.jpg" width="323" height="253" loading="lazy" alt="Aislador USB a USB"></a><figcaption>Aislador USB con ADUM3160.</figcaption></figure>
+      </div>
+      <h3>Órdenes</h3>
+      <div class="table-wrap"><table class="data-table">
+        <tr><th scope="col">Orden</th><th scope="col">Acción</th></tr>
+        <tr><td>R · r</td><td>Girar el mando a la derecha · izquierda</td></tr>
+        <tr><td>x</td><td>Pulsar el mando</td></tr>
+        <tr><td>F<em>n</em></td><td>Frecuencia: F10280 es 102,80 MHz en FM; F6160, 6160 kHz en AM</td></tr>
+        <tr><td>B · b · B<em>n</em></td><td>Banda siguiente · anterior · número (B0 = FM, B19 = ALL)</td></tr>
+        <tr><td>M · m</td><td>Modo siguiente · anterior</td></tr>
+        <tr><td>V · v · V<em>n</em></td><td>Volumen más · menos · valor</td></tr>
+        <tr><td>S · s</td><td>Paso más · menos</td></tr>
+        <tr><td>W · w</td><td>Ancho de banda más · menos</td></tr>
+        <tr><td>A · a</td><td>AGC/ganancia más · menos</td></tr>
+        <tr><td>N · n</td><td>Buscar hacia arriba · abajo</td></tr>
+        <tr><td>e</td><td>ETM</td></tr>
+        <tr><td>t</td><td>Cambiar modo TUNE</td></tr>
+        <tr><td>o</td><td>BFO</td></tr>
+        <tr><td>D · d</td><td>AutoMute siguiente · anterior</td></tr>
+        <tr><td>L · l · L<em>n</em></td><td>Brillo más · menos · valor (L50 muestra el trazador)</td></tr>
+        <tr><td>SM<em>n</em></td><td>Valor de SoftMute</td></tr>
+        <tr><td>p</td><td>Cambiar indicador de batería</td></tr>
+        <tr><td>T<em>hh.mm.ss</em></td><td>Hora: T12.45.23</td></tr>
+        <tr><td>D<em>dd.mm.aaaa</em></td><td>Fecha: D21.04.2026</td></tr>
+        <tr><td>.<em>nn</em></td><td>Preseleccionar la entrada <em>nn</em> del menú (.20 = Decoder)</td></tr>
+        <tr><td>?</td><td>Mostrar versión, frecuencia y otros datos</td></tr>
+        <tr><td>ram</td><td>Mostrar memoria libre</td></tr>
+      </table></div>
+      <p class="small">Se distinguen mayúsculas y minúsculas. Las órdenes de datos (<code>1</code>, <code>3</code>, <code>4</code>, <code>copy</code>…) están en <a href="#archivos">Archivos y datos</a>.</p>
+      <div class="howto">
+        <h3>Encadenar órdenes con un botón</h3>
+        <div class="howto__field"><span class="howto__label">Qué hace</span><p>Un botón multilínea envía varias órdenes seguidas. Deja 2–3 segundos entre líneas (<em>Line delay</em>). BLE-Serial-Terminal para Windows no admite varias líneas.</p></div>
+        <div class="howto__field"><span class="howto__label">Ir a 102,8 MHz</span>
+          <pre><code>B0
+F10280</code></pre>
+        </div>
+        <div class="howto__field"><span class="howto__label">RTTY del DWD en el terminal</span>
+          <pre><code>B0
+V44
+B19
+L68
+m
+e
+R
+.20
+x
+R
+R
+x
+r
+r
+r</code></pre>
+          <p>Pasa por FM para apagar el decodificador, sube el volumen, activa USB y las estaciones SSB, va a 4581,82 kHz y arranca RTTY en modo LOCKED. Las tres <code>r</code> finales corrigen 10 Hz cada una: ajústalas a la desviación de tu radio.</p>
+        </div>
+      </div>
+      <div class="howto" id="ble">
+        <h3>Activar BLE</h3>
+        <div class="howto__field"><span class="howto__label">Pasos</span>
+          <ol class="steps">
+            <li>Instala la <a href="#versiones">versión BLE</a>.</li>
+            <li>Crea en la <a href="#archivos">unidad USB</a> un archivo vacío llamado <code>noserial</code>.</li>
+            <li>Con <a href="#backlight">brillo 43</a> + Freeze pasas de USB a BLE. Aparece un símbolo gris, que se vuelve azul al conectar.</li>
+            <li>En la app, busca el radio en la pestaña <strong>Bluetooth LE</strong> (aparece como «MiniRadio-…»).</li>
+          </ol>
+        </div>
+        <div class="howto__field"><span class="howto__label">Si el mando no funciona</span><p>Añade también un archivo vacío llamado <code>ble</code>: BLE se activará solo 30 segundos después de encender, si nadie mueve el mando.</p></div>
+        <div class="howto__field"><span class="howto__label">Notas</span><p>La recepción no sufre interferencias con BLE, pero gasta más batería, el alcance es corto y el búfer es pequeño. En una instalación limpia, al autor BLE solo le funcionó tras crear los dos archivos, por falta de memoria. Es una versión de emergencia que probablemente no se siga desarrollando.</p></div>
       </div>
     </section>
 
@@ -685,11 +940,11 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
     <section id="pantalla">
       <h2 class="section-title">Personalizar la pantalla</h2>
       <div class="howto">
-        <h4>Brillo (Backlight)</h4>
+        <h3>Brillo (Backlight)</h3>
         <div class="howto__field"><span class="howto__label">Cómo</span><p>Menú <span class="ui">Backlight</span>, rango 0–99. Con valores impares, el brillo baja tras un minuto de inactividad para ahorrar energía. <strong>Ojo:</strong> muchos valores activan funciones ocultas — ver la <a href="#backlight">tabla de códigos</a>.</p></div>
       </div>
       <div class="howto">
-        <h4>Escala de grises, inversa y rotación</h4>
+        <h3>Escala de grises, inversa y rotación</h3>
         <div class="howto__field"><span class="howto__label">Cómo</span>
           <p>En el <a href="#archivos">USB Flash</a>, crea un archivo vacío con el nombre exacto:</p>
           <ul>
@@ -701,12 +956,12 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
         </div>
       </div>
       <div class="howto">
-        <h4>Tint (tinte de color) <span class="exp">experimental</span></h4>
+        <h3>Tint (tinte de color) <span class="exp">experimental</span></h3>
         <div class="howto__field"><span class="howto__label">Cómo</span><p>Solo con la escala de grises activa. Con <a href="#backlight">brillo 60</a> + Freeze, la frecuencia de AM (150–30000) elige el tono (~60 000 colores con la inversa). Se guarda en <a href="#settings">setting.txt</a> (<code>tint 55000</code>). Es una «virguería»: las condiciones de recepción no cambian.</p></div>
       </div>
       <div class="figrow">
-        <figure><a href="img/miniv3hardcopy2bw.png"><img src="img/miniv3hardcopy2bw.png" alt="Pantalla en escala de grises"></a></figure>
-        <figure><a href="img/miniv3hardcopy2bwi.png"><img src="img/miniv3hardcopy2bwi.png" alt="Pantalla en grises e inversa"></a></figure>
+        <figure><a href="img/miniv3hardcopy2bw.png"><img src="img/miniv3hardcopy2bw.png" width="256" height="258" loading="lazy" alt="Pantalla en escala de grises"></a></figure>
+        <figure><a href="img/miniv3hardcopy2bwi.png"><img src="img/miniv3hardcopy2bwi.png" width="484" height="463" loading="lazy" alt="Pantalla en grises e inversa"></a></figure>
       </div>
     </section>
 
@@ -714,14 +969,15 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
     <section id="menu">
       <h2 class="section-title">Referencia: el menú (11 + 11)</h2>
       <p class="section-sub">Un clic abre el menú. Las 11 primeras entradas son del firmware original; las demás se añadieron con las ampliaciones.</p>
-      <table class="data-table">
+      <div class="table-wrap"><table class="data-table">
+        <tr><th scope="col">N.º</th><th scope="col">Entrada</th><th scope="col">Función</th></tr>
         <tr><td>01</td><td>VOLUME</td><td>Volumen</td></tr>
         <tr><td>02</td><td>Step</td><td>Paso de sintonía</td></tr>
         <tr><td>03</td><td>Mode</td><td>FM / AM / USB / LSB</td></tr>
         <tr><td>04</td><td>Bfo</td><td>Ajuste fino SSB</td></tr>
         <tr><td>05</td><td>Bandwidth</td><td>Ancho de banda</td></tr>
-        <tr><td>06</td><td>AGC/Att</td><td>Control de ganancia</td></tr>
-        <tr><td>07</td><td>SoftMute</td><td>Umbral (usado por AutoMute y vista de archivos)</td></tr>
+        <tr><td>06</td><td>Gain/AGC</td><td>Ganancia (antes AGC/Att, con el sentido invertido)</td></tr>
+        <tr><td>07</td><td>SoftMute</td><td><a href="#softmute">Umbral y parámetro de otras funciones</a></td></tr>
         <tr><td>08/09</td><td>SeekUp/Dn</td><td><a href="#seek">Búsqueda automática</a></td></tr>
         <tr><td>10</td><td>BAND</td><td>Cambio de banda</td></tr>
         <tr><td>11</td><td>Mute</td><td>Silencio</td></tr>
@@ -736,7 +992,7 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
         <tr><td>20</td><td>Decoder</td><td><a href="#rtty">RTTY/CW</a>, <a href="#sstv">SSTV</a>, <a href="#wefax">WeFax</a>, Replay</td></tr>
         <tr><td>21</td><td id="menu-station">Station</td><td>Tabla interna de emisoras AM</td></tr>
         <tr><td>22</td><td>ETM</td><td>Barrido rápido (Easy Tuning Mode)</td></tr>
-      </table>
+      </table></div>
       <p class="small"><strong>AutoMute</strong> ofrece POP/TP, POP, NEWS, TIME, SNR, RSSI, OFF, ON — útil como «bloqueador de música de relleno» o como squelch por umbral. <strong>ETM</strong> tiene variantes FM, AM, SSB, Scanner, Memory-Scan y Monitor según el modo y el <a href="#backlight">brillo</a>.</p>
     </section>
 
@@ -744,29 +1000,50 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
     <section id="backlight">
       <h2 class="section-title">Referencia: códigos de Backlight</h2>
       <p class="section-sub">Durante el desarrollo, el valor de brillo (menú <span class="ui">Backlight</span>) también activa funciones. Muchas requieren además <a href="#longpress">Freeze</a> (pulsación larga ~3,5 s).</p>
-      <table class="data-table">
+      <div class="table-wrap"><table class="data-table">
+        <tr><th scope="col">Brillo</th><th scope="col">Función</th></tr>
         <tr><td>20·50·90</td><td>Trazador de señal</td></tr>
+        <tr><td>22·52·92</td><td><a href="#espectro">Espectro y cascada de audio</a> (micrófono I2S)</td></tr>
         <tr><td>30</td><td>ETM-AM continuo (hasta hallar estación)</td></tr>
         <tr><td>32·33</td><td>Cascada AM/SSB y FM</td></tr>
         <tr><td>34·35</td><td>Escáner ETM con preescucha (FM/AM/USB/LSB)</td></tr>
-        <tr><td>36·37</td><td>Escaneo ETM de memorias con preescucha</td></tr>
+        <tr><td>36·37</td><td>Escaneo con preescucha de memorias o de la lista ETM</td></tr>
         <tr><td>38·39</td><td>Band Monitor (5 h)</td></tr>
-        <tr><td>44 +Freeze</td><td>Conmuta Slow/Fast</td></tr>
+        <tr><td>43 +Freeze</td><td>Conmuta USB / <a href="#ble">BLE</a> (solo versión BLE)</td></tr>
+        <tr><td>44 +Freeze</td><td>Conmuta Slow/Fast. Slow ahorra batería (≈62 % más de autonomía), pero los decodificadores no funcionan hasta reiniciar</td></tr>
         <tr><td>46·47</td><td>Fuerza mono en FM</td></tr>
         <tr><td>48·49</td><td>Silencia un canal estéreo</td></tr>
         <tr><td>50 +Freeze</td><td>Captura BMP a USB Flash</td></tr>
-        <tr><td>51·52·53·54</td><td>Exporta memorias / estaciones / ETM / ajustes</td></tr>
+        <tr><td>51·52·53·54 +Freeze</td><td>Exporta memorias / estaciones / ETM / ajustes</td></tr>
         <tr><td>55 +Freeze</td><td>Activa/muestra la PlayList</td></tr>
+        <tr><td>56 +Freeze</td><td>Pausa o reanuda el <a href="#tinysa">tinySA</a></td></tr>
         <tr><td>60 +Freeze</td><td>Tinte (por frecuencia de AM)</td></tr>
         <tr><td>61 +Freeze</td><td>Conmuta inversa</td></tr>
         <tr><td>62 +Freeze</td><td>Conmuta grises / color</td></tr>
         <tr><td>63 +Freeze</td><td>Conmuta TUNE SEEK</td></tr>
         <tr><td>64 +Freeze</td><td>Frecuencia del detector (1000 / 880 Hz)</td></tr>
         <tr><td>66 +Freeze</td><td>Guarda mensajes RTTY (logfile.txt)</td></tr>
+        <tr><td>66</td><td>En FM, el ETM empieza en 65 MHz</td></tr>
         <tr><td>66·68·70</td><td>Terminal: fuente pequeña mono / media / grande</td></tr>
         <tr><td>68 +Freeze</td><td>Conmuta el umbral de ruido del detector</td></tr>
-      </table>
-      <p class="small">Un brillo con valor 0 no se guarda. Los valores 69, 82, 83 y 99 quedan reservados a otras pruebas. Recuerda: con <em>SoftMute = 0</em>, los códigos de exportación <strong>muestran</strong> el archivo en el terminal en vez de guardarlo.</p>
+      </table></div>
+      <p class="small">Un brillo con valor 0 no se guarda. Los valores 69, 82 y 83 quedan reservados a otras pruebas. Recuerda: con <em>SoftMute = 0</em>, los códigos de exportación <strong>muestran</strong> el archivo en el terminal en vez de guardarlo.</p>
+    </section>
+
+    <!-- ---------- SOFTMUTE REF ---------- -->
+    <section id="softmute">
+      <h2 class="section-title">Referencia: valores de SoftMute</h2>
+      <p class="section-sub">Este ajuste (menú 07) sirve de parámetro a varias funciones a la vez. Revísalo antes de usarlas.</p>
+      <div class="table-wrap"><table class="data-table">
+        <tr><th scope="col">Valor</th><th scope="col">Efecto</th></tr>
+        <tr><td>0</td><td>Los códigos 51–55 + Freeze muestran el archivo en pantalla en vez de guardarlo</td></tr>
+        <tr><td>1</td><td>Valor por defecto. Como con cualquier valor distinto de 0, los códigos 51–54 guardan el archivo y el 55 activa o desactiva la PlayList</td></tr>
+        <tr><td>3</td><td>El <a href="#tinysa">tinySA</a> sigue la frecuencia del radio (AM)</td></tr>
+        <tr><td>4</td><td>El radio sigue el marcador 1 del tinySA (AM)</td></tr>
+        <tr><td>5</td><td>Seguimiento interrumpido; se pone solo al girar el mando</td></tr>
+        <tr><td>Cualquiera</td><td>Umbral de AutoMute en los modos SNR y RSSI</td></tr>
+        <tr><td>Cualquiera</td><td>Ganancia del micrófono en el <a href="#espectro">espectro de audio</a>: SoftMute ÷ 15</td></tr>
+      </table></div>
     </section>
 
     <!-- ---------- PROBLEMAS ---------- -->
@@ -782,7 +1059,7 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
       </div>
       <div class="warn">
         <span class="label">Interferencias al usar SSTV/WeFax</span>
-        Las líneas I2S (GPIO12/13/14) sin apantallar generan ruido en el propio radio una vez activado un decodificador I2S. Permanece activo hasta apagar. Considera apantallar o usar un segundo radio como fuente de audio.
+        Las líneas I2S (GPIO12/13/14) sin apantallar generan ruido en el propio radio mientras hay una función I2S en marcha. Desde junio de 2026 el I2S se apaga al salir; con un firmware anterior sigue activo hasta apagar el radio. Considera apantallar o usar un segundo radio como fuente de audio.
       </div>
       <div class="note">
         <span class="label">La unidad USB se comporta de forma extraña / capturas con líneas desplazadas</span>
@@ -793,18 +1070,29 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
         El ajuste SSB varía según el hardware; la V3 es la más constante. Algún ejemplar queda ~180 Hz desviado: corrige con el BFO o mide tu desviación con el método de la <a href="#rtty">AM de referencia</a>.
       </div>
       <div class="note">
-        <span class="label">Datos EiBi o de transmisor incorrectos</span>
-        Sincroniza la hora (RDS o <a href="#numpad-hora">NumPad</a>) y verifica que <code>eibi.txt</code> y <code>README.txt</code> están en el USB con esa grafía. No se considera la región: edita el texto si hace falta.
+        <span class="label">El mando salta o no responde</span>
+        Es un fallo habitual del codificador que montan estos radios. Puedes manejarlo todo por <a href="#remoto">control remoto</a>, y teclear frecuencias con el <a href="#sintonizar">NumPad</a> si el mando aún gira.
       </div>
-      <p class="small">La búsqueda de errores es ardua: hasta que se corrigen, «todo bug cuenta como feature». El uso es bajo tu propio riesgo.</p>
+      <div class="note">
+        <span class="label">El tinySA no reacciona</span>
+        Comprueba que TX y RX están cruzados, que hay masa común y que el tinySA está en CONNECTION → SERIAL. Enciéndelo después del radio. El seguimiento solo funciona en AM.
+      </div>
+      <div class="note">
+        <span class="label">Datos EiBi o de transmisor incorrectos</span>
+        Sincroniza la hora (RDS o <a href="#numpad-hora">NumPad</a>) y verifica que <code>eibi.txt</code> y <code>README.txt</code> están en el USB con esa grafía. No se considera la región: <a href="#eibi">edita la lista</a> si hace falta.
+      </div>
     </section>
 
     <!-- ---------- HISTORIAL ---------- -->
     <section id="historial">
       <h2 class="section-title">Historial de cambios</h2>
-      <p class="section-sub">Esta firmware es un proyecto en evolución continua. Resumen cronológico de las funciones añadidas.</p>
+      <p class="section-sub">Funciones añadidas al firmware, de la más reciente a la más antigua.</p>
       <div class="changelog">
-        <div class="entry"><span class="date">Junio 2026</span><p>Nuevo soporte de hardware y nuevo número de versión (V4). Pruebas sobre ATS-Mini V1/V3.</p></div>
+        <div class="entry"><span class="date">Diciembre 2026</span><p>El autor pone en pausa el desarrollo.</p></div>
+        <div class="entry"><span class="date">Noviembre 2026</span><p>Conexión con el analizador <a href="#tinysa">tinySA</a>.</p></div>
+        <div class="entry"><span class="date">Octubre 2026</span><p><a href="#remoto">Control remoto</a> por órdenes serie, versión con <a href="#ble">BLE</a> y escaneo de las memorias ETM temporales.</p></div>
+        <div class="entry"><span class="date">Julio 2026</span><p><a href="#sstv">SSTV</a>: detección automática, Scottie 1 y 2, modo Raw B/W y mejor color en Martin 2. Búsqueda <a href="#eibi">EiBi</a> en milisegundos (sustituye a EiBi-Fast) y distancias correctas en el hemisferio sur.</p></div>
+        <div class="entry"><span class="date">Junio 2026</span><p>Nuevo número de versión (V4). <a href="#espectro">Espectro y cascada de audio</a>, apagado del I2S cuando no se usa y menú Gain/AGC con el sentido invertido.</p></div>
         <div class="entry"><span class="date">Mayo 2026</span><p>Decodificadores de imagen <a href="#sstv">SSTV</a> y <a href="#wefax">WeFax</a> mediante el micrófono <a href="#hardware-i2s">I2S INMP441</a>.</p></div>
         <div class="entry"><span class="date">Abril 2026</span><p>Actualización del decodificador RTTY/CW: Instant Tuning, Instant Level y Advanced Noise Level; afinado en pasos de 10 Hz; segundo tono de detector (880 Hz).</p></div>
         <div class="entry"><span class="date">Marzo 2026</span><p>Ampliación serie (Copy/Type/Remove/Rename), <a href="#ibp">soporte IBP</a>, Logger EiBi/RDS, vista de archivos en terminal, <a href="#playlist">PlayList</a>, indicador de estado de guardado.</p></div>
@@ -833,7 +1121,7 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
       <a href="http://www.hjberndt.de/tonband.html">Música</a>
       <a href="http://www.hjberndt.de/kontakt.html">Contacto</a>
     </nav>
-    <p class="disclaimer">Del contenido y los enlaces externos son responsables los operadores de esos sitios — H.-J. Berndt. · Guía de usuario en español, reorganizada y rediseñada a partir de la página original <em>pocketSI4735DualCoreDecoder</em>.</p>
+    <p class="disclaimer">Del contenido y los enlaces externos son responsables los operadores de esos sitios — H.-J. Berndt. · Guía en español, traducida y reorganizada a partir de la <a href="http://www.hjberndt.de/dvb/pocketSI4735DualCoreDecoder.html">página original en alemán</a>.</p>
     <p class="repo-note">Código fuente y contribuciones en <a href="https://github.com/e-minguez/hjberndt-ats-mini-spanish">GitHub</a>.</p>
   </div>
 </footer>
@@ -844,7 +1132,7 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
     var toc = document.getElementById('toc');
     var btn = toc.querySelector('.toc-toggle');
     function isMobile() { return window.matchMedia('(max-width: 900px)').matches; }
-    if (isMobile()) toc.setAttribute('data-open', 'false');
+    if (isMobile()) { toc.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function () {
       var open = toc.getAttribute('data-open') === 'true';
       toc.setAttribute('data-open', String(!open));
@@ -868,12 +1156,50 @@ rename eibi.txt eibi.tmp ← renombra (p. ej. para desactivar EiBi)</code></pre>
         if (e.isIntersecting) {
           links.forEach(function (l) { l.classList.remove('is-active'); });
           var a = map[e.target.id];
-          if (a) a.classList.add('is-active');
+          if (a) {
+            a.classList.add('is-active');
+            // Mantiene visible la entrada activa dentro del índice, sin mover la página
+            var top = a.offsetTop, h = toc.clientHeight;
+            if (!isMobile() && (top < toc.scrollTop + 40 || top > toc.scrollTop + h - 60)) toc.scrollTop = top - h / 2;
+          }
         }
       });
     }, { rootMargin: '-10% 0px -80% 0px', threshold: 0 });
     Object.keys(map).forEach(function (id) { observer.observe(document.getElementById(id)); });
   })();
+
+  // Tema claro / oscuro
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector('.theme-toggle');
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; }
+    function label() { btn.textContent = isDark() ? 'Tema claro' : 'Tema oscuro'; }
+    btn.addEventListener('click', function () {
+      var t = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('tema', t); } catch (e) {}
+      label();
+    });
+    mq.addEventListener('change', label);
+    label();
+    btn.hidden = false;
+  })();
+
+  // Botón «Copiar» en los bloques de texto (requiere HTTPS o localhost)
+  if (navigator.clipboard) {
+    document.querySelectorAll('pre').forEach(function (pre) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'copy'; b.textContent = 'Copiar';
+      b.addEventListener('click', function () {
+        navigator.clipboard.writeText(pre.querySelector('code').textContent).then(
+          function () { b.textContent = 'Copiado'; },
+          function () { b.textContent = 'No se pudo copiar'; }
+        ).then(function () { setTimeout(function () { b.textContent = 'Copiar'; }, 1800); });
+      });
+      pre.appendChild(b);
+    });
+  }
 </script>
 
 </body>
