@@ -29,6 +29,12 @@ Publicada con GitHub Pages: <http://eduardominguez.es/hjberndt-ats-mini-spanish/
   archivos y control remoto por USB o BLE.
 - **Referencia:** menú, códigos Backlight, valores SoftMute, solución de problemas e historial.
 
+## Fuentes
+
+- [Página original de H.J. Berndt](http://www.hjberndt.de/dvb/pocketSI4735DualCoreDecoder.html) (alemán)
+- [Wellenplan](https://valentinvieriu.github.io/wellenplan/receivers/ats-mini-berndt/) (inglés)
+- [ATS Mini Berndt Web Flasher](https://ats-mini-berndt-web-flasher.netlify.app/documentation/) (inglés y francés)
+
 ## Uso local
 
 Abre `index.html` en el navegador, o sirve la carpeta:
