@@ -101,7 +101,7 @@
       <h3>Los tres ámbitos de uso</h3>
       <ul>
         <li><strong>FM</strong> — radio local con estéreo, RDS, hora y RadioText.</li>
-        <li><strong>AM</strong> — onda larga, media y corta (150–30000 kHz) para radiodifusión.</li>
+        <li><strong>AM</strong> — onda larga, media y corta (150–30000 kHz) para radiodifusión. En SSB se puede bajar hasta 146,22 kHz.</li>
         <li><strong>SSB</strong> — banda lateral única (USB/LSB): voz de radioaficionados y modos digitales (RTTY, CW, SSTV, WeFax, FT8…).</li>
       </ul>
 
@@ -193,7 +193,7 @@
         </div>
         <div class="howto__field">
           <span class="howto__label">Notas</span>
-          <p>Como el ESP32-S3 no tiene UART de hardware propio, si la conexión falla puede ayudar conmutar las líneas DTR y RTS desde un terminal serie para forzar un reset, sin abrir el equipo.</p>
+          <p>El USB del radio va directo al ESP32-S3, sin un conversor serie aparte. Si la conexión falla, puede ayudar conmutar las líneas DTR y RTS desde un terminal serie para forzar un reset, sin abrir el equipo.</p>
         </div>
       </div>
       <div class="figrow">
@@ -319,7 +319,7 @@
           <ol class="steps">
             <li>Enciende y abre el menú (clic).</li>
             <li>Elige <span class="ui">TUNE</span> (clic) y gira a la izquierda hasta <span class="ui">M64</span> (tu FM local, para fecha y hora).</li>
-            <li>Menú <span class="ui">Stations</span> y clic para pasar al rango ALL (swRadioGold).</li>
+            <li>Menú <span class="ui">Station</span> y clic para pasar al rango ALL (swRadioGold).</li>
             <li>Menú <span class="ui">Mode</span> y clic en <span class="ui">USB</span> (se carga SSB).</li>
             <li>Menú <span class="ui">ETM</span> y clic para activar las frecuencias preconfiguradas.</li>
           </ol>
@@ -444,7 +444,7 @@
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>Calibra el radio para que el tono que evalúa el detector sea de 1000 Hz, usando una AM fuerte como referencia.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
-            <li>Con <span class="ui">Stations</span> sintoniza una AM fuerte (p. ej. 6160 kHz); usa <span class="ui">ETM</span> para hallar una potente.</li>
+            <li>Con <span class="ui">Station</span> sintoniza una AM fuerte (p. ej. 6160 kHz); usa <span class="ui">ETM</span> para hallar una potente.</li>
             <li>Sintoniza centrado (ninguna flecha AFC verde), p. ej. 17490 kHz.</li>
             <li>Menú <span class="ui">Mode</span> → <span class="ui">USB</span>; ajusta el BFO si hace falta y sal de BFO.</li>
             <li>Con <span class="ui">TUNE FREQ</span>, baja un paso (−1 kHz) → 17489.000 kHz: se oye un tono de 1000 Hz.</li>
@@ -498,7 +498,7 @@
         <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>Sobre todo los fines de semana, en 14230 kHz USB.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
-            <li>Menú <span class="ui">Stations</span> → <span class="ui">swRadioGold</span> (banda ALL en AM).</li>
+            <li>Menú <span class="ui">Station</span> → <span class="ui">swRadioGold</span> (banda ALL en AM).</li>
             <li>Menú <span class="ui">Mode</span> → <span class="ui">USB</span>.</li>
             <li>Menú <span class="ui">ETM</span> y clic (estaciones SSB preconfiguradas).</li>
             <li>Gira el mando 12 veces a la izquierda → 14230 kHz (vale también YouTube o Web-SDR).</li>
@@ -532,7 +532,7 @@
         <div class="howto__field"><span class="howto__label">Cuándo usarlo</span><p>De día en Europa Central; emisiones a 120 LPM (Pinneberg/DWD, también Northwood).</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
-            <li>Menú <span class="ui">Stations</span> → <span class="ui">swRadioGold</span> (banda ALL en AM).</li>
+            <li>Menú <span class="ui">Station</span> → <span class="ui">swRadioGold</span> (banda ALL en AM).</li>
             <li>Menú <span class="ui">Mode</span> → <span class="ui">USB</span>.</li>
             <li>Menú <span class="ui">ETM</span> y clic (estaciones SSB preconfiguradas).</li>
             <li>Gira el mando 6 veces a la derecha → Pinneberg WeFax en 3853,200 kHz.</li>
@@ -556,7 +556,7 @@
           <ol class="steps">
             <li>Coloca el módulo INMP441 (14 mm) detrás del altavoz, en la carcasa V1.</li>
             <li>Conecta <strong>GPIO12/13/14</strong> a los hilos de datos del micrófono.</li>
-            <li>Alimenta con <strong>3,3 V</strong> y <strong>GND</strong>. (GPIO11 ya va al altavoz para RTTY/CW.)</li>
+            <li>Alimenta con <strong>3,3 V</strong> y <strong>GND</strong>. (GPIO11 queda reservado para el <a href="#hardware-io11">puente de RTTY/CW</a>.)</li>
           </ol>
         </div>
         <div class="howto__field"><span class="howto__label">Notas</span>
@@ -676,7 +676,7 @@
         <h3>Trazador de señal, AFC, estéreo y mono</h3>
         <div class="howto__field"><span class="howto__label">Trazador de señal</span><p>Con <a href="#backlight">brillo 20, 50 o 90</a> (y sin decodificador), registra la intensidad y calidad durante un minuto. Con hora RDS, la línea vertical es un segundero.</p></div>
         <div class="howto__field"><span class="howto__label">AFC (afinado fino)</span><p>Unas flechas indican la desviación de frecuencia; el punto central se enciende cuando la emisora está bien sintonizada y fuerte. Útil tras un ETM en AM.</p></div>
-        <div class="howto__field"><span class="howto__label">Estéreo / mono</span><p>El rótulo STEREO aparece a partir del 95 % de separación (antes, con el porcentaje de blend). Con <a href="#backlight">brillo 47/46</a> fuerzas mono temporal (quita el siseo); con 48/49 silencias un canal estéreo (efecto estéreo con dos equipos).</p></div>
+        <div class="howto__field"><span class="howto__label">Estéreo / mono</span><p>El rótulo STEREO aparece a partir del 95 % de separación (antes, con el porcentaje de blend). Con <a href="#backlight">brillo 47/46</a> fuerzas mono temporal (quita el siseo); con 48 y 49 silencias uno u otro canal estéreo (<a href="#backlight">compruébalo con auriculares</a>), lo que permite repartir el estéreo entre dos equipos.</p></div>
         <div class="howto__field"><span class="howto__label">Ganancia (Gain/AGC)</span><p>Desde junio de 2026 el menú 6 muestra ganancia en vez de atenuación: más valor, más señal. El nivel aparece como una línea verde fina sobre la palabra SIGNAL.</p></div>
         <div class="howto__field"><span class="howto__label">Estado guardado</span><p>Los dos puntos tras la palabra SIGNAL indican que el estado actual está guardado. Si faltan, hay cambios pendientes; se guardan con retraso a propósito para desgastar menos la memoria.</p></div>
       </div>
@@ -765,7 +765,7 @@ CONFIG / MORE / CONNECTION / SERIAL</code></pre>
         <div class="howto__field"><span class="howto__label">Qué hace</span><p>El radio se monta como una memoria USB para copiar archivos desde un PC o teléfono.</p></div>
         <div class="howto__field"><span class="howto__label">Pasos</span>
           <ol class="steps">
-            <li><strong>Mantén pulsado el codificador mientras enciendes.</strong> Aparece el símbolo de unidad.</li>
+            <li><strong>Mantén pulsado el mando mientras enciendes.</strong> Aparece el símbolo de unidad.</li>
             <li>En el PC se monta una unidad (si no, desconecta y reconecta el equipo encendido).</li>
             <li>Copia o edita los archivos; <strong>expulsa el medio tras escribir</strong>.</li>
           </ol>
@@ -797,8 +797,8 @@ CONFIG / MORE / CONNECTION / SERIAL</code></pre>
             <li><code>ble</code> — archivo vacío que activa <a href="#ble">BLE</a> a los 30 s de encender (solo en la versión BLE).</li>
           </ul>
         </div>
-        <div class="howto__field"><span class="howto__label">Exportar (Freeze)</span><p>Con <a href="#longpress">Freeze</a> y el <a href="#backlight">brillo</a> correspondiente se crean: 51 <code>memo.txt</code> · 52 <code>stations.txt</code> · 53 <code>etm.txt</code> · 54 <code>settings.txt</code> · 55 <code>playlist.txt</code> · 50 captura BMP · 66 <code>logfile.txt</code>.</p></div>
-        <div class="howto__field"><span class="howto__label">Ver en terminal vs. guardar</span><p>Con <em>SoftMute = 0</em>, ese mismo gesto <strong>muestra</strong> el archivo en el terminal en lugar de guardarlo (útil para revisarlo). Con cualquier otro valor, lo guarda/sobrescribe.</p></div>
+        <div class="howto__field"><span class="howto__label">Exportar (Freeze)</span><p>Con <a href="#longpress">Freeze</a> y el <a href="#backlight">brillo</a> correspondiente se crean (con <a href="#softmute">SoftMute</a> distinto de 0): 51 <code>memo.txt</code> · 52 <code>stations.txt</code> · 53 <code>etm.txt</code> · 54 <code>settings.txt</code> · 50 captura BMP · 66 <code>logfile.txt</code>.</p></div>
+        <div class="howto__field"><span class="howto__label">Ver en terminal vs. guardar</span><p>Con <em>SoftMute = 0</em>, ese mismo gesto <strong>muestra</strong> el archivo en el terminal en lugar de guardarlo (útil para revisarlo). Con cualquier otro valor, lo guarda/sobrescribe. La excepción es el 55: muestra <code>playlist.txt</code> con SoftMute 0 y, si no, activa o desactiva la <a href="#playlist">PlayList</a>.</p></div>
         <div class="howto__field"><span class="howto__label">Aviso</span><p>Para una fecha de creación correcta, sincroniza la hora (RDS/NumPad). Un <code>mem.txt</code> presente al arrancar sobrescribe las memorias guardadas.</p></div>
       </div>
       <div class="howto">
@@ -950,7 +950,7 @@ r</code></pre>
           <ul>
             <li><code>greyscale</code> — arranca en grises/blanco y negro.</li>
             <li><code>inverse</code> — invierte la representación.</li>
-            <li><code>rotate</code> — gira el display 180° (codificador a la izquierda; para zurdos).</li>
+            <li><code>rotate</code> — gira el display 180° (mando a la izquierda; para zurdos).</li>
           </ul>
           <p>Para desactivar, borra el archivo. El nombre debe ser exacto.</p>
         </div>
@@ -1010,9 +1010,9 @@ r</code></pre>
         <tr><td>36·37</td><td>Escaneo con preescucha de memorias o de la lista ETM</td></tr>
         <tr><td>38·39</td><td>Band Monitor (5 h)</td></tr>
         <tr><td>43 +Freeze</td><td>Conmuta USB / <a href="#ble">BLE</a> (solo versión BLE)</td></tr>
-        <tr><td>44 +Freeze</td><td>Conmuta Slow/Fast. Slow ahorra batería (≈62 % más de autonomía), pero los decodificadores no funcionan hasta reiniciar</td></tr>
+        <tr><td>44 +Freeze</td><td>Conmuta Slow/Fast. Slow ahorra batería (≈62 % más de autonomía), pero los decodificadores no funcionan hasta apagar y encender sin <code>slow 1</code> en <a href="#settings">setting.txt</a></td></tr>
         <tr><td>46·47</td><td>Fuerza mono en FM</td></tr>
-        <tr><td>48·49</td><td>Silencia un canal estéreo</td></tr>
+        <tr><td>48·49</td><td>Cada valor silencia un canal estéreo distinto. La guía original se contradice sobre cuál es cuál: compruébalo con auriculares</td></tr>
         <tr><td>50 +Freeze</td><td>Captura BMP a USB Flash</td></tr>
         <tr><td>51·52·53·54 +Freeze</td><td>Exporta memorias / estaciones / ETM / ajustes</td></tr>
         <tr><td>55 +Freeze</td><td>Activa/muestra la PlayList</td></tr>
@@ -1027,7 +1027,7 @@ r</code></pre>
         <tr><td>66·68·70</td><td>Terminal: fuente pequeña mono / media / grande</td></tr>
         <tr><td>68 +Freeze</td><td>Conmuta el umbral de ruido del detector</td></tr>
       </table></div>
-      <p class="small">Un brillo con valor 0 no se guarda. Los valores 69, 82 y 83 quedan reservados a otras pruebas. Recuerda: con <em>SoftMute = 0</em>, los códigos de exportación <strong>muestran</strong> el archivo en el terminal en vez de guardarlo.</p>
+      <p class="small">Un brillo con valor 0 no se guarda. Los valores 69, 82 y 83 quedan reservados a otras pruebas. Recuerda: con <em>SoftMute = 0</em>, los códigos 51–55 <strong>muestran</strong> el archivo en el terminal en vez de guardarlo.</p>
     </section>
 
     <!-- ---------- SOFTMUTE REF ---------- -->
